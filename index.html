@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ir embora</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fff; /* Fundo da tela em branco */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .container {
+            background-color: rgba(184, 184, 5, 0.566); /* Fundo amarelo apenas no contêiner */
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #c11d1d;
+            margin-bottom: 20px;
+        }
+
+        #text {
+            font-size: 10px; /* Texto em tamanho 10px */
+            color: rgb(185, 22, 22);    /* Letras vermelhas */
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            border-right: 3px solid rgb(185, 22, 22);
+            animation: typing 2s steps(50) 0.1s forwards, blinkCaret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blinkCaret {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        img {
+            margin-top: 20px;
+            border-radius: 8px;
+            max-width: 150px;  /* Imagem pequena, ajustada */
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container"> <!-- Contêiner com fundo amarelo -->
+        <h1>Big boss</h1>
+        <div id="text"></div> <!-- Local onde a frase aparecerá -->
+        <img src="img/zexca.png" alt="Imagem do Zeca Pagodinho">
+    </div>
+
+   <script>
+    const frase = "POSSO IR AS 15H30 PARA PEGAR A SAIDEIRA NO PAGODE? DIZ QUE SIM, POR FAVOR 😢";
+    let index = 0;
+
+    function escreverFrase() {
+        if (index < frase.length) {
+            document.getElementById('text').textContent += frase.charAt(index);
+            index++;
+            setTimeout(escreverFrase, 50); /* Velocidade de digitação mais rápida */
+        }
+    }
+
+    escreverFrase(); /* Inicia a digitação da frase */
+</script>
+
+</body>
+</html>
